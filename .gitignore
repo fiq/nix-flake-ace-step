@@ -1,0 +1,11 @@
+outputs/
+.direnv/
+result
+result-*
+
+# Local runtime/cache material. The default runtime location is outside the repo,
+# but keep these ignored if someone points ACE_STEP_WORK_DIR here.
+.venv/
+ACE-Step-src/
+.cache/
+
