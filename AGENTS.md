@@ -6,12 +6,13 @@ This repository is a small Nix wrapper around upstream ACE-Step. Keep changes fo
 
 - `flake.nix`: the main runnable app and development shell.
 - `flake.lock`: pinned Nix inputs.
+- `scripts/patch_ace_step.py`: idempotent compatibility patches applied to the writable ACE-Step source copy.
 - `assets/hero.png`: README banner.
 - `outputs/`: local generated audio and parameter JSON; ignored by Git.
 
 ## Working Rules
 
-- Prefer small compatibility patches in `flake.nix` over committing copied upstream ACE-Step source.
+- Prefer small compatibility patches in `scripts/patch_ace_step.py` over committing copied upstream ACE-Step source.
 - Do not commit generated audio from `outputs/`.
 - Do not vendor Python wheels, model files, Hugging Face caches, or the runtime virtualenv.
 - Keep the wrapper usable with `nix run` as the primary workflow.
@@ -25,7 +26,7 @@ This repository is a small Nix wrapper around upstream ACE-Step. Keep changes fo
 ~/.cache/ace-step-nix
 ```
 
-Inside that directory it creates a Python virtualenv, copies upstream ACE-Step into a writable source tree, applies compatibility patches, installs ACE-Step editable, checks CUDA, and launches Gradio.
+Inside that directory it creates a Python virtualenv, copies upstream ACE-Step into a writable source tree, applies `scripts/patch_ace_step.py`, installs ACE-Step editable, checks CUDA, and launches Gradio.
 
 The source patching must be idempotent. The app runs with `set -euo pipefail`, so commands that can validly produce no matches need to tolerate that case explicitly.
 

@@ -70,27 +70,6 @@
             VENV_DIR="$WORK_DIR/.venv"
             SRC_COPY="$WORK_DIR/ACE-Step-src"
 
-            patch_ace_step_source() {
-              echo "Patching ACE-Step Gradio compatibility"
-              grep -RIl "show_download_button" "$SRC_COPY/acestep" \
-                | xargs -r sed -i \
-                  's/, *show_download_button=True//g; s/show_download_button=True, *//g; s/show_download_button=True//g' \
-                || true
-
-              sed -i \
-                's|^DEFAULT_ROOT_DIR = "examples/default/input_params"|DEFAULT_ROOT_DIR = Path(__file__).resolve().parent.parent / "examples/default/input_params"|' \
-                "$SRC_COPY/acestep/data_sampler.py"
-              sed -i \
-                's|^ZH_RAP_LORA_ROOT_DIR = "examples/zh_rap_lora/input_params"|ZH_RAP_LORA_ROOT_DIR = Path(__file__).resolve().parent.parent / "examples/zh_rap_lora/input_params"|' \
-                "$SRC_COPY/acestep/data_sampler.py"
-
-              if ! grep -q "return \[gr.update()\] \* 21" "$SRC_COPY/acestep/ui/components.py"; then
-                sed -i \
-                  's|^        def load_data(json_file):|        def load_data(json_file):\n            if not json_file:\n                return [gr.update()] * 21|' \
-                  "$SRC_COPY/acestep/ui/components.py"
-              fi
-            }
-
             mkdir -p "$WORK_DIR"
 
             if [ ! -d "$VENV_DIR" ]; then
@@ -109,11 +88,11 @@
               cp -R "$ACE_STEP_SRC" "$SRC_COPY"
               chmod -R u+w "$SRC_COPY"
 
-              patch_ace_step_source
+              python ${./scripts/patch_ace_step.py} "$SRC_COPY"
 
               "$VENV_DIR/bin/pip" install -e "$SRC_COPY"
             elif [ -d "$SRC_COPY/acestep" ]; then
-              patch_ace_step_source
+              python ${./scripts/patch_ace_step.py} "$SRC_COPY"
             fi
 
             export PATH="$VENV_DIR/bin:$PATH"

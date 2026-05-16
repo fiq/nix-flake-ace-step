@@ -12,7 +12,7 @@ This repo is for people who want a practical local music generation workstation 
 - A persistent local virtualenv under `~/.cache/ace-step-nix`.
 - CUDA PyTorch wheels installed into that virtualenv.
 - A writable copy of upstream ACE-Step installed in editable mode.
-- Runtime patches for current Gradio compatibility issues.
+- Runtime patches for current Gradio compatibility issues, kept in `scripts/patch_ace_step.py`.
 - Local Gradio UI on `http://127.0.0.1:7865`.
 
 ## Requirements
@@ -77,7 +77,7 @@ ACE-Step writes generated audio and input parameter JSON files under `outputs/` 
 
 ## Compatibility Patches
 
-The flake patches the copied ACE-Step source at startup. The patches are intentionally small and local to the cache copy:
+The flake patches the copied ACE-Step source at startup using `scripts/patch_ace_step.py`. The patches are intentionally small and local to the cache copy:
 
 - Remove `show_download_button=True`, which current Gradio versions no longer accept for the affected component usage.
 - Resolve bundled example JSON paths relative to the copied ACE-Step source, so the Sample button works regardless of the current working directory.

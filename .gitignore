@@ -9,3 +9,6 @@ result-*
 ACE-Step-src/
 .cache/
 
+# Python verification artifacts.
+__pycache__/
+*.py[cod]
